@@ -6,7 +6,7 @@ use crate::replay::ReplayEngine;
 use crate::state::RedisState;
 use anyhow::Result;
 use chrono::Utc;
-use tracing::{error, info, instrument};
+use tracing::{info, instrument};
 use uuid::Uuid;
 
 /// SimulationOrchestrator coordinates the full simulation pipeline:

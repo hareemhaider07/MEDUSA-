@@ -44,3 +44,6 @@ api/gen/
 # Cargo registry
 .cargo/
 
+
+# TypeScript incremental build info
+*.tsbuildinfo

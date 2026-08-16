@@ -7,7 +7,7 @@ data:
   ENV: "production"
   HEALTH_ADDR: "0.0.0.0:8082"
   KAFKA__BROKERS: "kafka-broker.kafka-cluster:9093"
-  KAFKA_INPUT_TOPIC: "clinical.orchestration.anomaly.v1"
+  KAFKA_INPUT_TOPIC: "clinical.crisis.event.v1"
   KAFKA_OUTPUT_TOPIC: "clinical.orchestration.confidence.v1"
   KAFKA_DLQ_TOPIC: "system.dlq.v1"
   KAFKA_CONSUMER_GROUP: "confidence-group"

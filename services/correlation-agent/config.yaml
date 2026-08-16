@@ -3,7 +3,7 @@ health_addr: "0.0.0.0:8081"
 kafka_brokers:
   - "kafka-broker:9093"
 kafka_input_topic: "external.telemetry.v1"
-kafka_output_topic: "clinical.orchestration.anomaly.v1"
+kafka_output_topic: "clinical.crisis.event.v1"
 kafka_dlq_topic: "system.dlq.v1"
 kafka_consumer_group: "correlation-group"
 kafka_worker_pool_size: 8

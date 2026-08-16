@@ -1,3 +1,7 @@
+// Scaffolded modules (circuit breaker, retry, caches, graph, replay) are not yet
+// wired into the runtime paths; keep them compiling without dead-code noise.
+#![allow(dead_code)]
+
 mod config;
 mod health;
 mod kafka;

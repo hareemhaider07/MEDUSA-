@@ -8,7 +8,7 @@ data:
   HEALTH_ADDR: "0.0.0.0:8081"
   KAFKA__BROKERS: "kafka-broker.kafka-cluster:9093"
   KAFKA_INPUT_TOPIC: "external.telemetry.v1"
-  KAFKA_OUTPUT_TOPIC: "clinical.orchestration.anomaly.v1"
+  KAFKA_OUTPUT_TOPIC: "clinical.crisis.event.v1"
   KAFKA_DLQ_TOPIC: "system.dlq.v1"
   KAFKA_CONSUMER_GROUP: "correlation-group"
   KAFKA_WORKER_POOL_SIZE: "8"

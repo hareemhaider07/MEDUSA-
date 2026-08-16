@@ -33,7 +33,7 @@ impl Settings {
             .set_default("env", "production")?
             .set_default("health_addr", "0.0.0.0:8081")?
             .set_default("kafka_input_topic", "external.telemetry.v1")?
-            .set_default("kafka_output_topic", "clinical.orchestration.anomaly.v1")?
+            .set_default("kafka_output_topic", "clinical.crisis.event.v1")?
             .set_default("kafka_dlq_topic", "system.dlq.v1")?
             .set_default("kafka_consumer_group", "correlation-group")?
             .set_default("kafka_worker_pool_size", 8)?

@@ -16,7 +16,7 @@ pub async fn run_consumer_pool(
     cfg: Arc<Settings>,
     engine: Arc<CorrelationEngine>,
     dlq: Arc<DlqProducer>,
-    health: Arc<HealthState>,
+    _health: Arc<HealthState>,
 ) -> Result<()> {
     // Bounded channel — natural backpressure when workers are saturated
     let (tx, rx) = async_channel::bounded::<rdkafka::message::OwnedMessage>(512);

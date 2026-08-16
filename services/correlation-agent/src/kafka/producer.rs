@@ -1,4 +1,3 @@
-use anyhow::Result;
 use rdkafka::producer::{FutureProducer, FutureRecord};
 use rdkafka::ClientConfig;
 use std::time::Duration;

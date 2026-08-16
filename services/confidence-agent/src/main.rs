@@ -1,3 +1,7 @@
+// Scaffolded modules (circuit breaker, retry, caches, graph, replay) are not yet
+// wired into the runtime paths; keep them compiling without dead-code noise.
+#![allow(dead_code)]
+
 use anyhow::Result;
 use std::sync::Arc;
 use tokio::signal;
@@ -19,7 +23,7 @@ async fn main() -> Result<()> {
     let cfg = Arc::new(config::Settings::load()?);
     logger::init(cfg.env.as_str());
 
-    let _tracer = otel::init_tracer(&cfg.otel_endpoint, "confidence-agent")?;
+    otel::init_tracer(&cfg.otel_endpoint, "confidence-agent")?;
     info!("confidence-agent starting");
 
     let health = Arc::new(health::HealthState::new());

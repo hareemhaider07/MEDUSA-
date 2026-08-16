@@ -2,7 +2,7 @@ env: development
 health_addr: "0.0.0.0:8082"
 kafka_brokers:
   - "kafka-broker:9093"
-kafka_input_topic: "clinical.orchestration.anomaly.v1"
+kafka_input_topic: "clinical.crisis.event.v1"
 kafka_output_topic: "clinical.orchestration.confidence.v1"
 kafka_dlq_topic: "system.dlq.v1"
 kafka_consumer_group: "confidence-group"

@@ -1,4 +1,3 @@
-use anyhow::Result;
 use rand::Rng;
 use rand_distr::{LogNormal, Distribution};
 
@@ -151,8 +150,6 @@ impl MonteCarloEngine {
         let success_rate = successes / total;
         let exhaustion_count = runs.iter().filter(|r| !r.resources_exhausted.is_empty()).count() as f64;
         let resource_exhaustion_prob = exhaustion_count / total;
-        let failure_count = runs.iter().filter(|r| !r.failures.is_empty()).count() as f64;
-        let cascade_failure_prob = failure_count / total;
         let chaos_total = runs.iter().map(|r| r.failures.len() as u32).sum::<u32>();
 
         let mut times: Vec<f64> = runs.iter().map(|r| r.recovery_secs).collect();

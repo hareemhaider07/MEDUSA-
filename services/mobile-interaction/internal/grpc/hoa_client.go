@@ -31,7 +31,7 @@ func NewHOAClient(log *zap.Logger, endpoint string) (*HOAClient, error) {
 }
 
 // ForwardApproval relays a biometric approval decision to the HOA ApprovalService.
-// In production: uses generated tonic/protobuf stubs from api/proto/orchestration/v1.
+// In production: uses generated tonic/protobuf stubs from api/proto/antigravity/orchestration/v1.
 // This stub performs a raw gRPC invocation as a placeholder.
 func (c *HOAClient) ForwardApproval(ctx context.Context, req *models.ApprovalRelayEvent) error {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
