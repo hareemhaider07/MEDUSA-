@@ -27,7 +27,7 @@ impl Settings {
             .add_source(Environment::default().separator("__").try_parsing(true))
             .set_default("env", "production")?
             .set_default("health_addr", "0.0.0.0:8082")?
-            .set_default("kafka_input_topic", "clinical.orchestration.anomaly.v1")?
+            .set_default("kafka_input_topic", "clinical.crisis.event.v1")?
             .set_default("kafka_output_topic", "clinical.orchestration.confidence.v1")?
             .set_default("kafka_dlq_topic", "system.dlq.v1")?
             .set_default("kafka_consumer_group", "confidence-group")?

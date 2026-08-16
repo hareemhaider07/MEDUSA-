@@ -1,18 +1,19 @@
-FROM rust:1.77-alpine AS builder
-RUN apk add --no-cache musl-dev cmake make g++ openssl-dev pkgconf librdkafka-dev
+# Built from the workspace root: `docker build -f services/simulation-agent/Dockerfile .`
+# (the Cargo workspace manifest and lockfile live at the repository root).
+FROM rust:1-bookworm AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cmake make g++ pkg-config libssl-dev libsasl2-dev libcurl4-openssl-dev libzstd-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
-# Cache dependencies layer
-RUN mkdir -p src && echo "fn main(){}" > src/main.rs && cargo build --release --locked && rm -rf src
+COPY services ./services
+RUN cargo build --release --locked -p simulation-agent
 
-COPY src ./src
-RUN touch src/main.rs && cargo build --release --locked
-
-FROM gcr.io/distroless/cc:nonroot
+FROM gcr.io/distroless/cc-debian12:nonroot
 WORKDIR /
-COPY --from=builder /app/target/release/simulation-agent .
-COPY --from=builder /app/config.yaml .
+COPY --from=builder /app/target/release/simulation-agent /simulation-agent
+COPY --from=builder /app/services/simulation-agent/config.yaml /config.yaml
 USER 65532:65532
 EXPOSE 8090
 ENTRYPOINT ["/simulation-agent"]

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package antigravity.execution.v1;
 
-option go_package = "github.com/antigravity/mono/api/gen/go/execution/v1;executionv1";
+option go_package = "github.com/antigravity/mono/api/gen/go/antigravity/execution/v1;executionv1";
 
 import "google/protobuf/timestamp.proto";
 

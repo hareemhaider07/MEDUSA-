@@ -2,7 +2,7 @@ use crate::allocation::optimizer::BlueprintOptimizer;
 use crate::locking::redlock::RedlockManager;
 use crate::models::allocation_blueprint::AllocationBlueprint;
 use crate::models::confidence_result::ConfidenceResult;
-use crate::models::resource_state::{ResourceState, ResourceStatus, ResourceType};
+use crate::models::resource_state::ResourceState;
 use crate::models::rollback_manifest::{RollbackManifest, RollbackReason, UndoAction};
 use crate::redis::client::RedisClient;
 use anyhow::Result;
@@ -130,7 +130,7 @@ impl AllocationEngine {
         reason: RollbackReason,
     ) -> RollbackManifest {
         // Undo actions in LIFO order
-        let mut undo_actions: Vec<UndoAction> = blueprint
+        let undo_actions: Vec<UndoAction> = blueprint
             .actions
             .iter()
             .rev()

@@ -5,7 +5,6 @@ use rdkafka::{
     producer::{FutureProducer, FutureRecord},
     ClientConfig,
 };
-use serde_json;
 use std::{sync::Arc, time::Duration};
 use tokio::sync::Semaphore;
 use tracing::{error, info, warn};
@@ -135,7 +134,7 @@ pub async fn start_consumer(
         let trace_id = header_value(&msg, "x-trace-id");
         let idempotency_key = header_value(&msg, "x-idempotency-key");
         let payload = msg.payload().unwrap_or(&[]).to_vec();
-        let topic = cfg.input_topic.clone();
+        let _topic = cfg.input_topic.clone();
         let dlq_topic = cfg.dlq_topic.clone();
         let output_topic = cfg.output_topic.clone();
         let schema_ver = schema_version.clone();

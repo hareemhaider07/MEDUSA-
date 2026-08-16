@@ -1,3 +1,7 @@
+// Scaffolded modules (circuit breaker, retry, caches, graph, replay) are not yet
+// wired into the runtime paths; keep them compiling without dead-code noise.
+#![allow(dead_code)]
+
 use anyhow::Result;
 use std::sync::Arc;
 use tokio::signal;
@@ -28,13 +32,10 @@ async fn main() -> Result<()> {
     logger::init(cfg.env.as_str());
     info!("config loaded successfully");
 
-    let _tracer = match otel::init_tracer(&cfg.otel_endpoint, "allocation-agent") {
-        Ok(t) => t,
-        Err(e) => {
-            tracing::error!(error = %e, "Failed to initialize OpenTelemetry");
-            std::process::exit(1);
-        }
-    };
+    if let Err(e) = otel::init_tracer(&cfg.otel_endpoint, "allocation-agent") {
+        tracing::error!(error = %e, "Failed to initialize OpenTelemetry");
+        std::process::exit(1);
+    }
     info!("allocation-agent starting");
 
     let health = Arc::new(health::HealthState::new());

@@ -1,6 +1,5 @@
 use anyhow::Result;
 use redis::{aio::ConnectionManager, AsyncCommands, Client};
-use serde_json;
 use crate::models::{SimulationRecord, SimulationState};
 use chrono::Utc;
 

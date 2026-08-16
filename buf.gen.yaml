@@ -1,4 +1,4 @@
-version: v2
+version: v1
 plugins:
   # Go protobuf structs
   - plugin: buf.build/protocolbuffers/go

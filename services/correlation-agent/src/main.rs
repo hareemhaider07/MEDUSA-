@@ -1,3 +1,7 @@
+// Scaffolded modules (circuit breaker, retry, caches, graph, replay) are not yet
+// wired into the runtime paths; keep them compiling without dead-code noise.
+#![allow(dead_code)]
+
 use anyhow::Result;
 use std::sync::Arc;
 use tokio::signal;
@@ -23,7 +27,7 @@ async fn main() -> Result<()> {
     logger::init(cfg.env.as_str());
 
     // Init OpenTelemetry tracer
-    let _tracer = otel::init_tracer(&cfg.otel_endpoint, "correlation-agent")?;
+    otel::init_tracer(&cfg.otel_endpoint, "correlation-agent")?;
 
     info!("correlation-agent starting");
 
